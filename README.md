@@ -1,7 +1,13 @@
-# MADAR — real estate demo
+# مدار — ديمو موقع عقارات
 
-Arabic-first RTL demo site for a fictional real estate developer (portfolio demo, not a real client).
+موقع تجريبي (ديمو) لشركة عقارات: مشاريع ووحدات متاحة بأسعار معلنة، فلترة للوحدات، وطلب معاينة على واتساب.
 
-Pages: home, projects, units, about, contact, case-study.
+- **الموقع:** https://abdelhadymokhtar.github.io/estate-demo/
+- **ديمو تجريبي:** اسم الشركة والمشاريع والأسعار كلها وهمية، مش شغل عميل حقيقي.
+- **شغال على GitHub Pages:** صفحات static بـ HTML و CSS و JavaScript، من غير سيرفر ولا قاعدة بيانات.
 
-Live: https://abdelhadymokhtar.github.io/estate-demo/
+## الصفحات
+`index.html` الرئيسية · `projects.html` المشاريع · `units.html` الوحدات المتاحة · `about.html` عن الشركة · `contact.html` تواصل · `case-study.html` دراسة الحالة
+
+## المحتوى
+النصوص والأسعار في `content/ar.json` و `content/en.json`، ورقم الواتساب في `assets/js/config.js`.
