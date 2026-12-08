@@ -218,3 +218,5 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--brass);outline-o
 .btn{transition:.16s}
 .btn:hover{box-shadow:var(--sh2)}
 @media(max-width:760px){.section{padding-block:var(--s4)}}
+/* phone/number bidi isolation */
+.phn{unicode-bidi:isolate;direction:ltr;display:inline-block;white-space:nowrap}
