@@ -131,7 +131,7 @@
       var v = parseFloat(String(s).replace(/[٠-٩]/g, function (d) { return "٠١٢٣٤٥٦٧٨٩".indexOf(d); }).replace(/[^0-9.]/g, "")) || 0;
       if (/مليون|million|M\b/i.test(s)) v *= 1000000;
       else if (/ألف|thousand|K\b/i.test(s)) v *= 1000;
-      return v;
+      return Math.round(v);
     }
     return '<section class="calc" id="calc" data-unit="' + esc(t("calc.unit")) + '" data-msg-hdr="' + esc(t("calc.msgHdr")) + '"' +
       ' data-unit-l="' + esc(t("calc.unitL")) + '" data-down-l="' + esc(t("calc.downL")) + '" data-years-l="' + esc(t("calc.yearsL")) + '"' +
@@ -297,6 +297,7 @@
   }
   function animNum(el, to) {
     if (!el) return;
+    to = Math.round(to);
     if (RM) { el.textContent = to.toLocaleString("en-US"); return; }
     var from = toNum(el.textContent);
     el.classList.remove("bump"); void el.offsetWidth; el.classList.add("bump");
