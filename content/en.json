@@ -1,328 +1,343 @@
 {
- "meta": {
-  "title": "Madar — Real Estate Development",
-  "desc": "Madar: real estate development in New Cairo. Residential and office projects, listed units with published prices, and site visits before any payment."
- },
- "brand": {
-  "name": "MADAR",
-  "nameAr": "مدار"
- },
- "nav": {
-  "home": "Home",
-  "projects": "Projects",
-  "units": "Units",
-  "about": "About",
-  "contact": "Contact"
- },
- "cta": {
-  "viewUnits": "See available units",
-  "viewProjects": "Projects",
-  "allProjects": "All projects",
-  "allUnits": "All units",
-  "wa": "WhatsApp us",
-  "call": "Call",
-  "ask": "Ask",
-  "send": "Send on WhatsApp"
- },
- "home": {
-  "kicker": "Real estate development · New Cairo",
-  "h1": "A home that adds up <em>right</em> from the first visit.",
-  "lead": "Madar buys, builds and sells homes and offices. Every number is published up front: price, area, delivery date, and what is not included.",
-  "panelH": "At a glance",
-  "panel": [
-   {
-    "k": "01",
-    "n": "3 projects",
-    "s": "on the ground"
-   },
-   {
-    "k": "02",
-    "n": "142 units",
-    "s": "available now"
-   },
-   {
-    "k": "03",
-    "n": "6 years",
-    "s": "in the market"
-   }
-  ],
-  "stats": [
-   {
-    "v": "3",
-    "label": "projects standing"
-   },
-   {
-    "v": "142",
-    "label": "units available"
-   },
-   {
-    "v": "96%",
-    "label": "on-time delivery"
-   },
-   {
-    "v": "6",
-    "label": "years in the market"
-   }
-  ],
-  "projK": "Projects",
-  "projH": "Four things we are building",
-  "projP": "Each project has a published location and delivery date. Nothing is sold off-plan alone.",
-  "unitsK": "Units",
-  "unitsH": "Available right now",
-  "unitsP": "Price, area and bedrooms are shown on every unit. Once it sells, it comes off this list.",
-  "howK": "How we work",
-  "howH": "How it works",
-  "how": [
-   {
-    "t": "See it yourself",
-    "d": "A site visit before any payment."
-   },
-   {
-    "t": "Clear paperwork",
-    "d": "Contract, instalments and utilities before signing."
-   },
-   {
-    "t": "Delivery on time",
-    "d": "Handover with a signed condition report."
-   },
-   {
-    "t": "After handover",
-    "d": "One-year warranty on the finishing."
-   }
-  ]
- },
- "projects": {
-  "h": "Projects",
-  "p": "Four projects across New Cairo and Sheikh Zayed, each with its own status and delivery date.",
-  "note": "Statuses are updated weekly. A project marked coming soon is open for early reservation only.",
-  "items": [
-   {
-    "code": "MADAR 01",
-    "name": "Madar Residence",
-    "city": "Fifth Settlement",
-    "desc": "64 homes over three floors, an inner garden and two separate entrances.",
-    "status": "Available",
-    "delivery": "Delivery 2027"
-   },
-   {
-    "code": "MADAR 02",
-    "name": "Madar Gardens",
-    "city": "Sheikh Zayed",
-    "desc": "48 units, townhouses and ground-floor flats with private gardens.",
-    "status": "Available",
-    "delivery": "Delivery 2026"
-   },
-   {
-    "code": "MADAR 03",
-    "name": "Madar Business Park",
-    "city": "New Capital",
-    "desc": "Offices from 40 to 180 sqm with a separate entrance and parking.",
-    "status": "Coming soon",
-    "delivery": "Delivery 2028"
-   },
-   {
-    "code": "MADAR 04",
-    "name": "Madar Corner",
-    "city": "Maadi",
-    "desc": "12 compact homes above one shop, fully finished and move-in ready.",
-    "status": "3 left",
-    "delivery": "Ready now"
-   }
-  ]
- },
- "units": {
-  "h": "Available units",
-  "p": "Tap any unit to open its details on WhatsApp.",
-  "colName": "Unit",
-  "colArea": "Area",
-  "colBeds": "Beds",
-  "colPrice": "Price",
-  "areaU": "sqm",
-  "bedsU": "beds",
-  "priceU": "EGP",
-  "filters": [
-   {
-    "id": "all",
-    "label": "All"
-   },
-   {
-    "id": "apart",
-    "label": "Flats"
-   },
-   {
-    "id": "villa",
-    "label": "Townhouses"
-   },
-   {
-    "id": "office",
-    "label": "Offices"
-   }
-  ],
-  "note": "Prices in Egyptian pounds, finishing included. Instalments run 3 or 5 years depending on the unit.",
-  "helpH": "Nothing fits yet?",
-  "helpP": "Send us the area and budget you have in mind and we will shortlist what is available.",
-  "items": [
-   {
-    "name": "Flat A-102",
-    "project": "Madar Residence",
-    "area": "124",
-    "beds": "2",
-    "price": "3.4m",
-    "type": "apart"
-   },
-   {
-    "name": "Flat A-204",
-    "project": "Madar Residence",
-    "area": "148",
-    "beds": "3",
-    "price": "4.1m",
-    "type": "apart"
-   },
-   {
-    "name": "Townhouse T-07",
-    "project": "Madar Gardens",
-    "area": "210",
-    "beds": "3",
-    "price": "6.2m",
-    "type": "villa"
-   },
-   {
-    "name": "Flat G-03",
-    "project": "Madar Gardens",
-    "area": "136",
-    "beds": "2",
-    "price": "3.9m",
-    "type": "apart"
-   },
-   {
-    "name": "Office B-11",
-    "project": "Madar Business Park",
-    "area": "86",
-    "beds": "-",
-    "price": "2.8m",
-    "type": "office"
-   },
-   {
-    "name": "Flat C-05",
-    "project": "Madar Corner",
-    "area": "98",
-    "beds": "2",
-    "price": "2.6m",
-    "type": "apart"
-   }
-  ]
- },
- "about": {
-  "h": "About Madar",
-  "p": "A small developer that buys the land, builds, and sells directly, with no brokers in between.",
-  "storyK": "The story",
-  "storyH": "Madar is not a sales office",
-  "storyP": "We started in 2020 with one project in Maadi and 12 units. The idea was simple: a buyer should see the unit, the price and the paperwork on the same day, without touring brokers.",
-  "storyP2": "Today we have three open projects and one coming soon, run by a small team: a site engineer, a handover lead and a contracts lead. You reach any of them directly.",
-  "valK": "Principles",
-  "valH": "Three things we do not bend on",
-  "vals": [
-   {
-    "k": "01",
-    "t": "Published prices",
-    "d": "The price on the site is the price in the contract."
-   },
-   {
-    "k": "02",
-    "t": "Visit before paying",
-    "d": "No reservation without seeing the place on the ground."
-   },
-   {
-    "k": "03",
-    "t": "Delivery dates",
-    "d": "If we run late, the contract carries compensation."
-   }
-  ],
-  "teamK": "The team",
-  "teamH": "Who you will meet",
-  "teamP": "Four people, and their numbers reach them directly.",
-  "team": [
-   {
-    "ini": "H",
-    "n": "Eng. Hisham Fouad",
-    "role": "Head of construction",
-    "bio": "14 years building residential blocks."
-   },
-   {
-    "ini": "N",
-    "n": "Nour El-Shazly",
-    "role": "Contracts and handover",
-    "bio": "Owns the contract and the signed handover."
-   },
-   {
-    "ini": "K",
-    "n": "Karim Saber",
-    "role": "Sales",
-    "bio": "Answers WhatsApp and books the site visit."
-   }
-  ]
- },
- "contact": {
-  "h": "Contact",
-  "p": "One office in the Fifth Settlement, site visits by appointment. Every number below reaches the same team.",
-  "addrH": "Office",
-  "addr": "Fifth Settlement, New Cairo — Building 12, first floor",
-  "addrNote": "Site visits by prior appointment.",
-  "phoneH": "Phone and WhatsApp",
-  "phoneNote": "WhatsApp is faster; we reply the same day.",
-  "hoursH": "Working hours",
-  "hours": [
-   {
-    "d": "Saturday — Thursday",
-    "t": "10am — 7pm"
-   },
-   {
-    "d": "Friday",
-    "t": "Closed"
-   }
-  ],
-  "faqH": "Common questions",
-  "faq": [
-   {
-    "q": "Are units finished or shell and core?",
-    "a": "Every listed unit is fully finished, and the specification is written into the contract."
-   },
-   {
-    "q": "Do you offer instalments?",
-    "a": "Yes, over 3 or 5 years depending on the unit, with a 20% down payment."
-   },
-   {
-    "q": "Can I see a unit before reserving?",
-    "a": "Yes. Visits are by appointment and the project is open during working hours."
-   }
-  ],
-  "formH": "Send us your details",
-  "name": "Name",
-  "namePh": "Your name",
-  "phone": "Mobile",
-  "phonePh": "01xxxxxxxxx",
-  "interest": "Interested in",
-  "interestOpts": [
-   "Flat",
-   "Townhouse",
-   "Office",
-   "Investment"
-  ],
-  "msg": "Notes",
-  "msgPh": "e.g. a 3-bedroom in the Fifth Settlement",
-  "summary": "This is what will be sent:"
- },
- "js": {
-  "waIntro": "Hello, I came from the Madar website",
-  "summaryTpl": "Name: {name}\nInterested in: {interest}",
-  "unitTpl": "Hello, I would like details on {unit} in {project}",
-  "required": "Please add your name so we know who we are replying to."
- },
- "foot": {
-  "about": "Madar — real estate development in New Cairo. This site is a demo for a fictional brand; all figures and units are invented.",
-  "linksH": "Pages",
-  "contactH": "Contact",
-  "rights": "All rights reserved",
-  "demo": "Demo site — fictional data"
- }
+  "meta": {
+    "title": "Madar — Real Estate Development",
+    "desc": "Madar: real estate development in New Cairo. Residential and office projects, listed units with published prices, and site visits before any payment."
+  },
+  "brand": {
+    "name": "MADAR",
+    "nameAr": "مدار"
+  },
+  "nav": {
+    "home": "Home",
+    "projects": "Projects",
+    "units": "Units",
+    "about": "About",
+    "contact": "Contact"
+  },
+  "cta": {
+    "viewUnits": "See available units",
+    "viewProjects": "Projects",
+    "allProjects": "All projects",
+    "allUnits": "All units",
+    "wa": "WhatsApp us",
+    "call": "Call",
+    "ask": "Ask",
+    "send": "Send on WhatsApp"
+  },
+  "home": {
+    "kicker": "Real estate development · New Cairo",
+    "h1": "A home that adds up <em>right</em> from the first visit.",
+    "lead": "Madar buys, builds and sells homes and offices. Every number is published up front: price, area, delivery date, and what is not included.",
+    "panelH": "At a glance",
+    "panel": [
+      {
+        "k": "01",
+        "n": "3 projects",
+        "s": "on the ground"
+      },
+      {
+        "k": "02",
+        "n": "142 units",
+        "s": "available now"
+      },
+      {
+        "k": "03",
+        "n": "6 years",
+        "s": "in the market"
+      }
+    ],
+    "stats": [
+      {
+        "v": "3",
+        "label": "projects standing"
+      },
+      {
+        "v": "142",
+        "label": "units available"
+      },
+      {
+        "v": "96%",
+        "label": "on-time delivery"
+      },
+      {
+        "v": "6",
+        "label": "years in the market"
+      }
+    ],
+    "projK": "Projects",
+    "projH": "Four things we are building",
+    "projP": "Each project has a published location and delivery date. Nothing is sold off-plan alone.",
+    "unitsK": "Units",
+    "unitsH": "Available right now",
+    "unitsP": "Price, area and bedrooms are shown on every unit. Once it sells, it comes off this list.",
+    "howK": "How we work",
+    "howH": "How it works",
+    "how": [
+      {
+        "t": "See it yourself",
+        "d": "A site visit before any payment."
+      },
+      {
+        "t": "Clear paperwork",
+        "d": "Contract, instalments and utilities before signing."
+      },
+      {
+        "t": "Delivery on time",
+        "d": "Handover with a signed condition report."
+      },
+      {
+        "t": "After handover",
+        "d": "One-year warranty on the finishing."
+      }
+    ]
+  },
+  "projects": {
+    "h": "Projects",
+    "p": "Four projects across New Cairo and Sheikh Zayed, each with its own status and delivery date.",
+    "note": "Statuses are updated weekly. A project marked coming soon is open for early reservation only.",
+    "items": [
+      {
+        "code": "MADAR 01",
+        "name": "Madar Residence",
+        "city": "Fifth Settlement",
+        "desc": "64 homes over three floors, an inner garden and two separate entrances.",
+        "status": "Available",
+        "delivery": "Delivery 2027"
+      },
+      {
+        "code": "MADAR 02",
+        "name": "Madar Gardens",
+        "city": "Sheikh Zayed",
+        "desc": "48 units, townhouses and ground-floor flats with private gardens.",
+        "status": "Available",
+        "delivery": "Delivery 2026"
+      },
+      {
+        "code": "MADAR 03",
+        "name": "Madar Business Park",
+        "city": "New Capital",
+        "desc": "Offices from 40 to 180 sqm with a separate entrance and parking.",
+        "status": "Coming soon",
+        "delivery": "Delivery 2028"
+      },
+      {
+        "code": "MADAR 04",
+        "name": "Madar Corner",
+        "city": "Maadi",
+        "desc": "12 compact homes above one shop, fully finished and move-in ready.",
+        "status": "3 left",
+        "delivery": "Ready now"
+      }
+    ]
+  },
+  "units": {
+    "h": "Available units",
+    "p": "Tap any unit to open its details on WhatsApp.",
+    "colName": "Unit",
+    "colArea": "Area",
+    "colBeds": "Beds",
+    "colPrice": "Price",
+    "areaU": "sqm",
+    "bedsU": "beds",
+    "priceU": "EGP",
+    "filters": [
+      {
+        "id": "all",
+        "label": "All"
+      },
+      {
+        "id": "apart",
+        "label": "Flats"
+      },
+      {
+        "id": "villa",
+        "label": "Townhouses"
+      },
+      {
+        "id": "office",
+        "label": "Offices"
+      }
+    ],
+    "note": "Prices in Egyptian pounds, finishing included. Instalments run 3 or 5 years depending on the unit.",
+    "helpH": "Nothing fits yet?",
+    "helpP": "Send us the area and budget you have in mind and we will shortlist what is available.",
+    "items": [
+      {
+        "name": "Flat A-102",
+        "project": "Madar Residence",
+        "area": "124",
+        "beds": "2",
+        "price": "3.4m",
+        "type": "apart"
+      },
+      {
+        "name": "Flat A-204",
+        "project": "Madar Residence",
+        "area": "148",
+        "beds": "3",
+        "price": "4.1m",
+        "type": "apart"
+      },
+      {
+        "name": "Townhouse T-07",
+        "project": "Madar Gardens",
+        "area": "210",
+        "beds": "3",
+        "price": "6.2m",
+        "type": "villa"
+      },
+      {
+        "name": "Flat G-03",
+        "project": "Madar Gardens",
+        "area": "136",
+        "beds": "2",
+        "price": "3.9m",
+        "type": "apart"
+      },
+      {
+        "name": "Office B-11",
+        "project": "Madar Business Park",
+        "area": "86",
+        "beds": "-",
+        "price": "2.8m",
+        "type": "office"
+      },
+      {
+        "name": "Flat C-05",
+        "project": "Madar Corner",
+        "area": "98",
+        "beds": "2",
+        "price": "2.6m",
+        "type": "apart"
+      }
+    ]
+  },
+  "about": {
+    "h": "About Madar",
+    "p": "A small developer that buys the land, builds, and sells directly, with no brokers in between.",
+    "storyK": "The story",
+    "storyH": "Madar is not a sales office",
+    "storyP": "We started in 2020 with one project in Maadi and 12 units. The idea was simple: a buyer should see the unit, the price and the paperwork on the same day, without touring brokers.",
+    "storyP2": "Today we have three open projects and one coming soon, run by a small team: a site engineer, a handover lead and a contracts lead. You reach any of them directly.",
+    "valK": "Principles",
+    "valH": "Three things we do not bend on",
+    "vals": [
+      {
+        "k": "01",
+        "t": "Published prices",
+        "d": "The price on the site is the price in the contract."
+      },
+      {
+        "k": "02",
+        "t": "Visit before paying",
+        "d": "No reservation without seeing the place on the ground."
+      },
+      {
+        "k": "03",
+        "t": "Delivery dates",
+        "d": "If we run late, the contract carries compensation."
+      }
+    ],
+    "teamK": "The team",
+    "teamH": "Who you will meet",
+    "teamP": "Four people, and their numbers reach them directly.",
+    "team": [
+      {
+        "ini": "H",
+        "n": "Eng. Hisham Fouad",
+        "role": "Head of construction",
+        "bio": "14 years building residential blocks."
+      },
+      {
+        "ini": "N",
+        "n": "Nour El-Shazly",
+        "role": "Contracts and handover",
+        "bio": "Owns the contract and the signed handover."
+      },
+      {
+        "ini": "K",
+        "n": "Karim Saber",
+        "role": "Sales",
+        "bio": "Answers WhatsApp and books the site visit."
+      }
+    ]
+  },
+  "contact": {
+    "h": "Contact",
+    "p": "One office in the Fifth Settlement, site visits by appointment. Every number below reaches the same team.",
+    "addrH": "Office",
+    "addr": "Fifth Settlement, New Cairo — Building 12, first floor",
+    "addrNote": "Site visits by prior appointment.",
+    "phoneH": "Phone and WhatsApp",
+    "phoneNote": "WhatsApp is faster; we reply the same day.",
+    "hoursH": "Working hours",
+    "hours": [
+      {
+        "d": "Saturday — Thursday",
+        "t": "10am — 7pm"
+      },
+      {
+        "d": "Friday",
+        "t": "Closed"
+      }
+    ],
+    "faqH": "Common questions",
+    "faq": [
+      {
+        "q": "Are units finished or shell and core?",
+        "a": "Every listed unit is fully finished, and the specification is written into the contract."
+      },
+      {
+        "q": "Do you offer instalments?",
+        "a": "Yes, over 3 or 5 years depending on the unit, with a 20% down payment."
+      },
+      {
+        "q": "Can I see a unit before reserving?",
+        "a": "Yes. Visits are by appointment and the project is open during working hours."
+      }
+    ],
+    "formH": "Send us your details",
+    "name": "Name",
+    "namePh": "Your name",
+    "phone": "Mobile",
+    "phonePh": "01xxxxxxxxx",
+    "interest": "Interested in",
+    "interestOpts": [
+      "Flat",
+      "Townhouse",
+      "Office",
+      "Investment"
+    ],
+    "msg": "Notes",
+    "msgPh": "e.g. a 3-bedroom in the Fifth Settlement",
+    "summary": "This is what will be sent:"
+  },
+  "js": {
+    "waIntro": "Hello, I came from the Madar website",
+    "summaryTpl": "Name: {name}\nInterested in: {interest}",
+    "unitTpl": "Hello, I would like details on {unit} in {project}",
+    "required": "Please add your name so we know who we are replying to."
+  },
+  "foot": {
+    "about": "Madar — real estate development in New Cairo. This site is a demo for a fictional brand; all figures and units are invented.",
+    "linksH": "Pages",
+    "contactH": "Contact",
+    "rights": "All rights reserved",
+    "demo": "Demo site — fictional data"
+  },
+  "calc": {
+    "kicker": "Installment calculator",
+    "h": "See the monthly installment before you visit",
+    "p": "Pick a unit, set the down payment and the term, and the monthly installment updates live.",
+    "unitL": "Unit",
+    "downL": "Down payment",
+    "yearsL": "Term (years)",
+    "monthlyL": "Monthly installment",
+    "restL": "Balance after down payment",
+    "downAmtL": "Down payment amount",
+    "unit": "EGP",
+    "cta": "Talk to us on WhatsApp about this unit",
+    "note": "An estimate for a straight installment plan, without interest or admin fees. Final terms are set with the sales team.",
+    "msgHdr": "Hello, I would like the installment details for:"
+  }
 }

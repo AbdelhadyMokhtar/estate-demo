@@ -124,6 +124,36 @@
     build();
   }
 
+
+  function calcSection() {
+    var items = t("units.items") || [];
+    function priceNum(s) {
+      var v = parseFloat(String(s).replace(/[٠-٩]/g, function (d) { return "٠١٢٣٤٥٦٧٨٩".indexOf(d); }).replace(/[^0-9.]/g, "")) || 0;
+      if (/مليون|million|M\b/i.test(s)) v *= 1000000;
+      else if (/ألف|thousand|K\b/i.test(s)) v *= 1000;
+      return v;
+    }
+    return '<section class="calc" id="calc" data-unit="' + esc(t("calc.unit")) + '" data-msg-hdr="' + esc(t("calc.msgHdr")) + '"' +
+      ' data-unit-l="' + esc(t("calc.unitL")) + '" data-down-l="' + esc(t("calc.downL")) + '" data-years-l="' + esc(t("calc.yearsL")) + '"' +
+      ' data-monthly-l="' + esc(t("calc.monthlyL")) + '"><div class="wrap"><div class="calc-in">' +
+      '<div class="calc-hd"><span class="kicker">' + esc(t("calc.kicker")) + "</span><h2>" + esc(t("calc.h")) + "</h2><p>" + esc(t("calc.p")) + "</p></div>" +
+      '<div class="calc-bd">' +
+      '<div class="calc-f"><span class="calc-l">' + esc(t("calc.unitL")) + '</span><div class="calc-opts" id="ecUnits">' +
+      items.map(function (u, i) {
+        return '<button type="button" data-price="' + priceNum(u.price) + '" data-name="' + esc(u.name) + '"' + (i === 0 ? ' class="on"' : "") + ">" +
+          esc(u.name) + "<small>" + esc(u.area) + " " + esc(t("units.areaU")) + " · " + esc(u.price) + " " + esc(t("units.priceU")) + "</small></button>";
+      }).join("") + "</div></div>" +
+      '<label class="calc-f"><span class="calc-l">' + esc(t("calc.downL")) + '<b id="ecDownOut">20%</b></span>' +
+      '<input type="range" id="ecDown" min="10" max="50" step="5" value="20" aria-label="' + esc(t("calc.downL")) + '"></label>' +
+      '<div class="calc-f"><span class="calc-l">' + esc(t("calc.yearsL")) + '</span><div class="calc-opts" id="ecYears">' +
+      '<button type="button" data-years="3">3</button><button type="button" class="on" data-years="5">5</button></div></div>' +
+      '<div class="calc-rows"><div><span>' + esc(t("calc.downAmtL")) + '</span><b id="ecDownAmt">—</b></div>' +
+      "<div><span>" + esc(t("calc.restL")) + '</span><b id="ecRest">—</b></div></div>' +
+      '<div class="calc-out"><span>' + esc(t("calc.monthlyL")) + '</span><b id="ecMonthly">0</b><small>' + esc(t("calc.unit")) + "</small></div>" +
+      '<a class="btn btn-brass calc-cta" id="ecCta" href="#" target="_blank" rel="noopener">' + esc(t("calc.cta")) + "</a>" +
+      '<p class="calc-note">' + esc(t("calc.note")) + "</p>" +
+      "</div></div></div></section>";
+  }
   var R = {};
   R.home = function () {
     return '<section class="hero"><div class="wrap"><div class="hero-grid">' +
@@ -140,6 +170,7 @@
       '<div class="strip">' + (t("home.stats") || []).map(function (s) {
         return '<div class="cell"><b class="num">' + esc(s.v) + "</b><span>" + esc(s.label) + "</span></div>";
       }).join("") + "</div></section>" +
+      calcSection() +
       '<section class="section"><div class="wrap"><div class="sect">' +
         '<div class="sect-label"><span class="kicker">' + esc(t("home.projK")) + "</span><h2>" + esc(t("home.projH")) + "</h2><p>" + esc(t("home.projP")) + "</p>" +
           '<p style="margin-top:20px"><a class="link" href="projects.html">' + esc(t("cta.allProjects")) + "</a></p></div>" +
@@ -251,4 +282,144 @@
     }).catch(function (e) { console.error(e); });
   }
   load();
+})();
+
+/* ================= PRO layer: reveal, count-up, installment calculator ================= */
+(function () {
+  "use strict";
+  var C = window.CONFIG || {};
+  var RM = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  var STAG = ".proj,.cell,.crow,.calc-opts button";
+  var CNT = ".strip .cell>b";
+
+  function toNum(v) {
+    return parseFloat(String(v).replace(/[٠-٩]/g, function (d) { return "٠١٢٣٤٥٦٧٨٩".indexOf(d); }).replace(/[^0-9.]/g, "")) || 0;
+  }
+  function animNum(el, to) {
+    if (!el) return;
+    if (RM) { el.textContent = to.toLocaleString("en-US"); return; }
+    var from = toNum(el.textContent);
+    el.classList.remove("bump"); void el.offsetWidth; el.classList.add("bump");
+    if (from === to) { el.textContent = to.toLocaleString("en-US"); return; }
+    var t0 = performance.now(), D = 560;
+    function step(now) {
+      var k = Math.min(1, (now - t0) / D), e = 1 - Math.pow(1 - k, 3);
+      el.textContent = Math.round(from + (to - from) * e).toLocaleString("en-US");
+      if (k < 1) requestAnimationFrame(step); else el.textContent = to.toLocaleString("en-US");
+    }
+    requestAnimationFrame(step);
+  }
+  function countUp(el) {
+    if (el.__c) return; el.__c = 1;
+    var raw = el.textContent.trim();
+    var m = raw.match(/^([^0-9٠-٩]*)([0-9٠-٩][0-9٠-٩,.]*)([^0-9]*)$/);
+    if (!m) return;
+    var pre = m[1], digits = m[2], suf = m[3], target = toNum(digits);
+    if (!isFinite(target) || target <= 0) return;
+    if (RM) { el.textContent = raw; return; }
+    var dec = (digits.split(".")[1] || "").length, t0 = performance.now(), D = 950;
+    function step(now) {
+      var k = Math.min(1, (now - t0) / D), e = 1 - Math.pow(1 - k, 3), v = target * e;
+      el.textContent = pre + (dec ? v.toFixed(dec) : Math.round(v).toLocaleString("en-US")) + suf;
+      if (k < 1) requestAnimationFrame(step); else el.textContent = raw;
+    }
+    el.textContent = pre + (dec ? (0).toFixed(dec) : "0") + suf;
+    requestAnimationFrame(step);
+  }
+
+  var io = ("IntersectionObserver" in window) ? new IntersectionObserver(function (es) {
+    es.forEach(function (en) {
+      if (!en.isIntersecting) return;
+      if (en.target.hasAttribute("data-cnt")) countUp(en.target);
+      else en.target.classList.add("in");
+      io.unobserve(en.target);
+    });
+  }, { rootMargin: "0px 0px -6% 0px", threshold: 0.06 }) : null;
+
+  function watch(el) {
+    if (!io) { el.classList.add("in"); if (el.hasAttribute("data-cnt")) countUp(el); return; }
+    io.observe(el);
+  }
+  var busy = false;
+  function enhance() {
+    if (busy) return; busy = true;
+    var root = document.querySelector("[data-render]") || document.body;
+    if (root) {
+      Array.prototype.forEach.call(root.querySelectorAll("section,.sect,.strip,.calc"), function (s) {
+        if (s.classList.contains("reveal") || s.closest(".hero") || s.id === "calc") return;
+        s.classList.add("reveal"); watch(s);
+      });
+      Array.prototype.forEach.call(root.querySelectorAll(STAG), function (el) {
+        if (el.classList.contains("reveal")) return;
+        var sibs = el.parentNode ? el.parentNode.children : [], idx = Array.prototype.indexOf.call(sibs, el);
+        el.classList.add("reveal");
+        el.style.setProperty("--d", Math.min(idx, 6) * 70 + "ms");
+        watch(el);
+      });
+      Array.prototype.forEach.call(root.querySelectorAll(CNT), function (el) {
+        if (el.hasAttribute("data-cnt")) return;
+        el.setAttribute("data-cnt", "1"); watch(el);
+      });
+    }
+    busy = false;
+  }
+
+  /* ---- installment calculator ---- */
+  function waLink(x) { return "https://wa.me/" + (C.whatsapp || "") + "?text=" + encodeURIComponent(x); }
+  function money(n) { return Math.round(n).toLocaleString("en-US"); }
+  function calc() {
+    var box = document.getElementById("calc");
+    if (!box || box.__w) return;
+    box.__w = 1;
+    var st = { price: 0, unit: "", pct: 20, years: 5 };
+    var down = document.getElementById("ecDown"), downOut = document.getElementById("ecDownOut");
+    var downAmt = document.getElementById("ecDownAmt"), rest = document.getElementById("ecRest");
+    var monthly = document.getElementById("ecMonthly"), cta = document.getElementById("ecCta");
+    var unit = box.getAttribute("data-unit") || "";
+    function picked() {
+      var b = box.querySelector("#ecUnits button.on");
+      return b ? { price: parseFloat(b.getAttribute("data-price")) || 0, name: b.getAttribute("data-name") || "" } : { price: 0, name: "" };
+    }
+    function render(anim) {
+      st.unit = picked();
+      var d = st.unit.price * st.pct / 100, r = st.unit.price - d;
+      var m = r / (st.years * 12);
+      animNum(monthly, m);
+      if (downOut) downOut.textContent = st.pct + "%";
+      if (downAmt) downAmt.textContent = money(d) + " " + unit;
+      if (rest) rest.textContent = money(r) + " " + unit;
+      var msg = box.getAttribute("data-msg-hdr") + "\n" +
+        "• " + box.getAttribute("data-unit-l") + ": " + st.unit.name + " (" + money(st.unit.price) + " " + unit + ")\n" +
+        "• " + box.getAttribute("data-down-l") + ": " + st.pct + "% = " + money(d) + " " + unit + "\n" +
+        "• " + box.getAttribute("data-years-l") + ": " + st.years + "\n" +
+        box.getAttribute("data-monthly-l") + ": " + money(m) + " " + unit;
+      if (cta) cta.href = waLink(msg);
+    }
+    if (down) down.addEventListener("input", function () { st.pct = parseInt(down.value, 10) || 0; render(true); });
+    box.addEventListener("click", function (e) {
+      var b = e.target.closest(".calc-opts button");
+      if (!b) return;
+      var grp = b.parentNode;
+      Array.prototype.forEach.call(grp.children, function (x) { x.classList.remove("on"); });
+      b.classList.add("on");
+      if (grp.id === "ecYears") st.years = parseInt(b.getAttribute("data-years"), 10) || 3;
+      render(true);
+    });
+    render(false);
+  }
+
+  function boot() {
+    var host = document.querySelector("[data-render]");
+    if (host && !host.__mo) {
+      host.__mo = 1;
+      new MutationObserver(function () { setTimeout(function () { enhance(); calc(); }, 60); }).observe(host, { childList: true });
+    }
+    enhance(); calc();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+  var iv = setInterval(function () {
+    var host = document.querySelector("[data-render]");
+    if (host && host.children.length) { clearInterval(iv); boot(); }
+  }, 80);
 })();
