@@ -201,3 +201,20 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--brass);outline-o
   .strip .cell{padding:20px 14px}
   .strip b{font-size:26px}
 }
+
+/* ---------- polish layer (visual pass) ---------- */
+:root{--s1:8px;--s2:16px;--s3:24px;--s4:40px;--s5:64px;
+  --sh1:0 1px 2px rgba(18,33,29,.06);--sh2:0 18px 40px -26px rgba(18,33,29,.4);--sh3:0 30px 70px -40px rgba(18,33,29,.5)}
+.hero h1{max-width:18ch;overflow-wrap:break-word}
+.hero .panel{box-shadow:var(--sh2);border-radius:6px;overflow:hidden}
+.hero .panel-row{transition:background .16s}
+.hero .panel-row:hover{background:rgba(169,128,63,.07)}
+.proj{transition:background .16s,box-shadow .16s}
+.proj:hover{box-shadow:inset 0 0 0 1px var(--brass-l)}
+.strip .cell{transition:background .16s}
+.strip .cell:hover{background:var(--bone2)}
+.section{padding-block:var(--s5)}
+.foot{padding:var(--s5) 0 0}
+.btn{transition:.16s}
+.btn:hover{box-shadow:var(--sh2)}
+@media(max-width:760px){.section{padding-block:var(--s4)}}
